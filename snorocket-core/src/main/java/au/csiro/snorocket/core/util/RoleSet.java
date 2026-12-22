@@ -21,6 +21,7 @@
 
 package au.csiro.snorocket.core.util;
 
+import java.io.Serial;
 import java.io.Serializable;
 import java.util.BitSet;
 
@@ -34,10 +35,11 @@ import java.util.BitSet;
  * @author law223
  */
 final public class RoleSet extends BitSet implements Serializable {
-    
+
     /**
      * Serialisation version.
      */
+    @Serial
     private static final long serialVersionUID = 1L;
 
     public RoleSet() {

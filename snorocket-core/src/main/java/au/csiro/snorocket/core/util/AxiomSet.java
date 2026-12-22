@@ -4,6 +4,7 @@
  */
 package au.csiro.snorocket.core.util;
 
+import java.io.Serial;
 import java.io.Serializable;
 import java.util.Collection;
 import java.util.HashSet;
@@ -30,6 +31,7 @@ public class AxiomSet implements Serializable {
     /**
      * 
      */
+    @Serial
     private static final long serialVersionUID = 1L;
     
     private final Collection<NF1a> nf1aAxioms = new HashSet<NF1a>();
@@ -43,24 +45,24 @@ public class AxiomSet implements Serializable {
     private final Collection<NF8> nf8Axioms = new HashSet<NF8>();
 
     public void addAxiom(NormalFormGCI a) {
-        if (a instanceof NF1a) {
-            nf1aAxioms.add((NF1a) a);
-        } else if (a instanceof NF1b) {
-            nf1bAxioms.add((NF1b) a);
-        } else if (a instanceof NF2) {
-            nf2Axioms.add((NF2) a);
-        } else if (a instanceof NF3) {
-            nf3Axioms.add((NF3) a);
-        } else if (a instanceof NF4) {
-            nf4Axioms.add((NF4) a);
-        } else if (a instanceof NF5) {
-            nf5Axioms.add((NF5) a);
-        } else if (a instanceof NF6) {
-            nf6Axioms.add((NF6) a);
-        } else if (a instanceof NF7) {
-            nf7Axioms.add((NF7) a);
-        } else if (a instanceof NF8) {
-            nf8Axioms.add((NF8) a);
+        if (a instanceof NF1a f1a) {
+            nf1aAxioms.add(f1a);
+        } else if (a instanceof NF1b f1b) {
+            nf1bAxioms.add(f1b);
+        } else if (a instanceof NF2 f2) {
+            nf2Axioms.add(f2);
+        } else if (a instanceof NF3 f3) {
+            nf3Axioms.add(f3);
+        } else if (a instanceof NF4 f4) {
+            nf4Axioms.add(f4);
+        } else if (a instanceof NF5 f5) {
+            nf5Axioms.add(f5);
+        } else if (a instanceof NF6 f6) {
+            nf6Axioms.add(f6);
+        } else if (a instanceof NF7 f7) {
+            nf7Axioms.add(f7);
+        } else if (a instanceof NF8 f8) {
+            nf8Axioms.add(f8);
         }
     }
 

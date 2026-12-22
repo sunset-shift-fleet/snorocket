@@ -21,6 +21,7 @@
 
 package au.csiro.snorocket.core.util;
 
+import java.io.Serial;
 import java.io.Serializable;
 
 import au.csiro.snorocket.core.ConceptSetFactory;
@@ -86,6 +87,7 @@ final class EmptyConceptSet implements IConceptSet {
     /**
      * Serialisation version.
      */
+    @Serial
     private static final long serialVersionUID = 1L;
     
     final static IntIterator EMPTY_ITERATOR = new IntIterator() {

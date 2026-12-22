@@ -21,6 +21,7 @@
 
 package au.csiro.snorocket.core.util;
 
+import java.io.Serial;
 import java.io.Serializable;
 import java.util.Arrays;
 
@@ -28,6 +29,7 @@ public class FeatureMap<V> implements Serializable {
     /**
      * Serialisation version.
      */
+    @Serial
     private static final long serialVersionUID = 1L;
     
     final private FeatureSet keySet;

@@ -21,6 +21,8 @@
 
 package au.csiro.snorocket.core.util;
 
+import java.io.Serial;
+
 import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 
 /**
@@ -34,10 +36,11 @@ import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
  * 
  */
 final public class SparseConceptSet implements IConceptSet {
-    
+
     /**
      * Serialisation version.
      */
+    @Serial
     private static final long serialVersionUID = 1L;
     
     private int[] items;

@@ -21,6 +21,7 @@
 
 package au.csiro.snorocket.core.concurrent;
 
+import java.io.Serial;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -40,6 +41,7 @@ public final class CR implements Serializable {
     /**
      * Serialisation version.
      */
+    @Serial
     private static final long serialVersionUID = 1L;
     
     private IConceptSet[] data;

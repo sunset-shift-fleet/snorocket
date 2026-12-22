@@ -43,12 +43,10 @@ public class DebugUtils {
         } else if (a instanceof OWLSubObjectPropertyOfAxiom) {
             // TODO: implement
             return a.toString();
-        } else if (a instanceof OWLSubClassOfAxiom) {
-            OWLSubClassOfAxiom sc = (OWLSubClassOfAxiom) a;
+        } else if (a instanceof OWLSubClassOfAxiom sc) {
             return formatClassExpression(sc.getSubClass(), ont) + " \u2286 "
                     + formatClassExpression(sc.getSuperClass(), ont);
-        } else if (a instanceof OWLEquivalentClassesAxiom) {
-            OWLEquivalentClassesAxiom ec = (OWLEquivalentClassesAxiom) a;
+        } else if (a instanceof OWLEquivalentClassesAxiom ec) {
             List<OWLClassExpression> ces = ec.getClassExpressionsAsList();
             StringBuilder sb = new StringBuilder();
             sb.append(formatClassExpression(ces.get(0), ont));
@@ -57,8 +55,7 @@ public class DebugUtils {
                 sb.append(formatClassExpression(ces.get(i), ont));
             }
             return sb.toString();
-        } else if (a instanceof OWLDeclarationAxiom) {
-            OWLDeclarationAxiom da = (OWLDeclarationAxiom) a;
+        } else if (a instanceof OWLDeclarationAxiom da) {
             OWLEntity ent = da.getEntity();
             String name = (ent.isOWLClass()) ? getLabel(ent.asOWLClass(), ont)
                     : ent.toString();
@@ -72,8 +69,7 @@ public class DebugUtils {
             OWLOntology ont) {
         if (ce instanceof OWLClass) {
             return getLabel(ce.asOWLClass(), ont);
-        } else if (ce instanceof OWLObjectIntersectionOf) {
-            OWLObjectIntersectionOf oi = (OWLObjectIntersectionOf) ce;
+        } else if (ce instanceof OWLObjectIntersectionOf oi) {
             List<OWLClassExpression> ops = oi.getOperandsAsList();
             StringBuilder sb = new StringBuilder();
             sb.append(formatClassExpression(ops.get(0), ont));
@@ -82,8 +78,7 @@ public class DebugUtils {
                 sb.append(formatClassExpression(ops.get(i), ont));
             }
             return sb.toString();
-        } else if (ce instanceof OWLObjectSomeValuesFrom) {
-            OWLObjectSomeValuesFrom osv = (OWLObjectSomeValuesFrom) ce;
+        } else if (ce instanceof OWLObjectSomeValuesFrom osv) {
             OWLObjectPropertyExpression ope = osv.getProperty();
             String role = (!ope.isAnonymous()) ? getLabel(
                     ope.asOWLObjectProperty(), ont) : ope.toString();
@@ -99,13 +94,11 @@ public class DebugUtils {
             if (an.getProperty().isLabel()) {
                 final OWLAnnotationValue val = an.getValue();
 
-                if (val instanceof IRI) {
-                        return ((IRI) val).toString();
-                } else if (val instanceof OWLLiteral) {
-                        OWLLiteral lit = (OWLLiteral) val;
+                if (val instanceof IRI rI) {
+                        return rI.toString();
+                } else if (val instanceof OWLLiteral lit) {
                         return lit.getLiteral();
-                } else if (val instanceof OWLAnonymousIndividual) {
-                        OWLAnonymousIndividual ind = (OWLAnonymousIndividual) val;
+                } else if (val instanceof OWLAnonymousIndividual ind) {
                         return ind.toStringID();
                 } else {
                         throw new RuntimeException("Unexpected class "

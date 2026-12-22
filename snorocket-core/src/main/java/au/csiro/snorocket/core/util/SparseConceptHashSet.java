@@ -21,6 +21,7 @@
 
 package au.csiro.snorocket.core.util;
 
+import java.io.Serial;
 import java.util.ArrayList;
 
 /**
@@ -33,6 +34,7 @@ public final class SparseConceptHashSet implements IConceptSet {
     /**
      * Serialisation version.
      */
+    @Serial
     private static final long serialVersionUID = 1L;
     
     private static final int TOMBSTOMB = -2;

@@ -21,6 +21,7 @@
 
 package au.csiro.snorocket.core.util;
 
+import java.io.Serial;
 import java.util.Arrays;
 
 public final class FastConceptMap<V> implements IConceptMap<V> {
@@ -28,6 +29,7 @@ public final class FastConceptMap<V> implements IConceptMap<V> {
     /**
      * Serialisation version.
      */
+    @Serial
     private static final long serialVersionUID = 1L;
     
     private final static int EMPTY = -1;

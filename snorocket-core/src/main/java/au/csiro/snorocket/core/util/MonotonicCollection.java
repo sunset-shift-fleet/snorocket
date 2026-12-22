@@ -21,6 +21,7 @@
 
 package au.csiro.snorocket.core.util;
 
+import java.io.Serial;
 import java.util.Iterator;
 
 import org.slf4j.Logger;
@@ -34,10 +35,11 @@ import org.slf4j.LoggerFactory;
  * @param <T>
  */
 public class MonotonicCollection<T> implements IMonotonicCollection<T> {
-    
+
     /**
      * Serialisation version.
      */
+    @Serial
     private static final long serialVersionUID = 1L;
 
     // Logger

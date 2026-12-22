@@ -21,6 +21,7 @@
 
 package au.csiro.snorocket.core.model;
 
+import java.io.Serial;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.SortedSet;
@@ -33,6 +34,7 @@ public class Conjunction extends AbstractConcept {
     /**
      * Serialisation version.
      */
+    @Serial
     private static final long serialVersionUID = 1L;
     
     final private AbstractConcept[] concepts;

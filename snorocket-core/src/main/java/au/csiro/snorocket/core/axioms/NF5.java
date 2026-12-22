@@ -21,6 +21,8 @@
 
 package au.csiro.snorocket.core.axioms;
 
+import java.io.Serial;
+
 /**
  * Normal form 5: r &#8728; s &#8849; t <br>
  * role r composed with role s subsumes role t
@@ -33,6 +35,7 @@ public final class NF5 extends NormalFormGCI {
     /**
      * Serialisation version.
      */
+    @Serial
     private static final long serialVersionUID = 1L;
     
     private int lhsR;

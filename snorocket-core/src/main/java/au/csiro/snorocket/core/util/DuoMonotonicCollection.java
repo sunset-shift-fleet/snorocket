@@ -1,5 +1,6 @@
 package au.csiro.snorocket.core.util;
 
+import java.io.Serial;
 import java.util.Iterator;
 
 public final class DuoMonotonicCollection<T> implements IMonotonicCollection<T> {
@@ -7,6 +8,7 @@ public final class DuoMonotonicCollection<T> implements IMonotonicCollection<T> 
     /**
      * Serialisation version.
      */
+    @Serial
     private static final long serialVersionUID = 1L;
     
     final private IMonotonicCollection<T> base;

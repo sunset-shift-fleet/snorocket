@@ -25,6 +25,8 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import au.csiro.snorocket.core.IFactory;
+
+import java.io.Serial;
 import au.csiro.snorocket.core.model.AbstractConcept;
 import au.csiro.snorocket.core.model.Concept;
 import au.csiro.snorocket.core.model.Conjunction;
@@ -38,10 +40,11 @@ import au.csiro.snorocket.core.model.Existential;
  * 
  */
 public class GCI extends Inclusion {
-    
+
     /**
      * 
      */
+    @Serial
     private static final long serialVersionUID = 1L;
 
     // Logger
@@ -125,8 +128,7 @@ public class GCI extends Inclusion {
     boolean rule2(final IFactory factory, final Inclusion[] gcis) {
         boolean result = false;
 
-        if (lhs instanceof Conjunction) {
-            Conjunction conjunction = (Conjunction) lhs;
+        if (lhs instanceof Conjunction conjunction) {
             final AbstractConcept[] concepts = conjunction.getConcepts();
 
             if (concepts.length == 1) {
@@ -190,8 +192,7 @@ public class GCI extends Inclusion {
     boolean rule3(final IFactory factory, final Inclusion[] gcis) {
         boolean result = false;
 
-        if (lhs instanceof Existential) {
-            Existential existential = (Existential) lhs;
+        if (lhs instanceof Existential existential) {
             final AbstractConcept cHat = existential.getConcept();
             if (!(cHat instanceof Concept)) {
                 result = true;
@@ -247,8 +248,7 @@ public class GCI extends Inclusion {
     boolean rule6(final IFactory factory, final Inclusion[] gcis) {
         boolean result = false;
 
-        if (rhs instanceof Existential) {
-            Existential existential = (Existential) rhs;
+        if (rhs instanceof Existential existential) {
             final AbstractConcept cHat = existential.getConcept();
             if (!(cHat instanceof Concept)) {
                 result = true;
@@ -332,20 +332,17 @@ public class GCI extends Inclusion {
             if (rhs instanceof Concept) {
                 final int newLhs = lhs.hashCode();
                 result = NF1a.getInstance(newLhs, rhs.hashCode());
-            } else if (rhs instanceof Existential) {
-                final Existential existential = (Existential) rhs;
+            } else if (rhs instanceof Existential existential) {
                 result = NF2.getInstance(lhs.hashCode(), existential.getRole(),
                         existential.getConcept().hashCode());
-            } else if (rhs instanceof Datatype) {
-                final Datatype datatype = (Datatype) rhs;
+            } else if (rhs instanceof Datatype datatype) {
                 result = NF7.getInstance(lhs.hashCode(), datatype);
             } else {
                 throw new IllegalStateException("GCI is not in Normal Form: " +
                 		"lhs is Concept but rhs is neither Concept, " +
                 		"Existential nor Datatype; it is " + rhs);
             }
-        } else if (lhs instanceof Conjunction) {
-            final Conjunction conjunction = (Conjunction) lhs;
+        } else if (lhs instanceof Conjunction conjunction) {
             final AbstractConcept[] concepts = conjunction.getConcepts();
             if (concepts.length == 1) {
                 result = NF1a.getInstance(concepts[0].hashCode(),
@@ -359,12 +356,10 @@ public class GCI extends Inclusion {
                                 + "concepts not " + concepts.length + ": "
                                 + conjunction);
             }
-        } else if (lhs instanceof Existential) {
-            Existential existential = (Existential) lhs;
+        } else if (lhs instanceof Existential existential) {
             result = NF3.getInstance(existential.getRole(), existential
                     .getConcept().hashCode(), rhs.hashCode());
-        } else if (lhs instanceof Datatype) {
-            Datatype datatype = (Datatype) lhs;
+        } else if (lhs instanceof Datatype datatype) {
             result = NF8.getInstance(datatype, rhs.hashCode());
         } else {
             throw new IllegalStateException("GCI is not in Normal Form: "

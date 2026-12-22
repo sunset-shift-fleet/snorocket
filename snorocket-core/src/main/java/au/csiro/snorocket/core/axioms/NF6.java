@@ -21,6 +21,8 @@
 
 package au.csiro.snorocket.core.axioms;
 
+import java.io.Serial;
+
 /**
  * Normal form 6: &#949; &#8849; r <br>
  * role r is reflexive (epsilon represents the empty composition)
@@ -33,6 +35,7 @@ public final class NF6 extends NormalFormGCI {
     /**
      * Serialisation version.
      */
+    @Serial
     private static final long serialVersionUID = 1L;
     
     final private int lhsR;

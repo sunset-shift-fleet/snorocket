@@ -21,6 +21,8 @@
 
 package au.csiro.snorocket.core.util;
 
+import java.io.Serial;
+
 /**
  * Concepts are integers >= 0
  * 
@@ -31,6 +33,7 @@ public final class FastConceptHashSet implements IConceptSet {
     /**
      * Serialisation version.
      */
+    @Serial
     private static final long serialVersionUID = 1L;
     
     private static final int TOMBSTOMB = -2;
