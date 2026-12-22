@@ -21,11 +21,14 @@
 
 package au.csiro.snorocket.core.model;
 
+import java.io.Serial;
+
 public class Existential extends AbstractConcept {
 
     /**
      * Serialisation version.
      */
+    @Serial
     private static final long serialVersionUID = 1L;
     
     private int role;

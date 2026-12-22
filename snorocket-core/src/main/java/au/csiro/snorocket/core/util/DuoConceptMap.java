@@ -1,10 +1,13 @@
 package au.csiro.snorocket.core.util;
 
+import java.io.Serial;
+
 public final class DuoConceptMap<V> implements IConceptMap<V> {
 
     /**
      * Serialisation version.
      */
+    @Serial
     private static final long serialVersionUID = 1L;
     
     final private IConceptMap<V> base;

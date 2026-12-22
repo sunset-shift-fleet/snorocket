@@ -21,6 +21,7 @@
 
 package au.csiro.snorocket.core.axioms;
 
+import java.io.Serial;
 import java.io.Serializable;
 
 import au.csiro.snorocket.core.IFactory;
@@ -35,6 +36,7 @@ abstract public class Inclusion implements Serializable {
     /**
      * 
      */
+    @Serial
     private static final long serialVersionUID = 1L;
 
     /**

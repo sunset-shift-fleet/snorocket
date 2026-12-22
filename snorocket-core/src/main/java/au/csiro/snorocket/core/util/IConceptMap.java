@@ -21,6 +21,7 @@
 
 package au.csiro.snorocket.core.util;
 
+import java.io.Serial;
 import java.io.Serializable;
 
 public interface IConceptMap<V> extends Serializable {
@@ -64,6 +65,7 @@ final class ReadonlyConceptMap<V> implements IConceptMap<V> {
     /**
      * Serialisation version.
      */
+    @Serial
     private static final long serialVersionUID = 1L;
     
     final private IConceptMap<V> map;

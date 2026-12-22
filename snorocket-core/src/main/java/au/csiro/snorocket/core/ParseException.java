@@ -21,13 +21,16 @@
 
 package au.csiro.snorocket.core;
 
+import java.io.Serial;
+
 import au.csiro.snorocket.core.util.LineReader;
 
 public class ParseException extends Exception {
 
     /**
-	 * 
-	 */
+     * 
+     */
+    @Serial
     private static final long serialVersionUID = 1L;
 
     public ParseException(final String message, LineReader reader) {

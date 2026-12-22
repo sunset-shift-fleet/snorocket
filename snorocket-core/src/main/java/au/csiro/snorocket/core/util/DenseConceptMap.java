@@ -21,6 +21,7 @@
 
 package au.csiro.snorocket.core.util;
 
+import java.io.Serial;
 import java.util.Arrays;
 
 /**
@@ -34,6 +35,7 @@ public final class DenseConceptMap<V> extends AbstractConceptMap<V> {
     /**
      * Serialisation version.
      */
+    @Serial
     private static final long serialVersionUID = 1L;
     
     private V[] members;

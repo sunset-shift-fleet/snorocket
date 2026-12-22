@@ -200,8 +200,8 @@ public class SnorocketOWLReasoner implements OWLReasoner {
 
         final au.csiro.ontology.Node n;
 
-        if(id instanceof String) {
-            n = getTaxonomy().getNode((String)id);
+        if(id instanceof String string) {
+            n = getTaxonomy().getNode(string);
         } else if(NamedConcept.TOP.equals(id)) {
             n = getTaxonomy().getTopNode();
         } else if(NamedConcept.BOTTOM.equals(id)) {

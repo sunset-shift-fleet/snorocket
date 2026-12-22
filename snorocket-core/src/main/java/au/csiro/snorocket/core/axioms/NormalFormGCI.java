@@ -21,6 +21,7 @@
 
 package au.csiro.snorocket.core.axioms;
 
+import java.io.Serial;
 import java.io.Serializable;
 
 /**
@@ -34,6 +35,7 @@ public abstract class NormalFormGCI implements Serializable {
     /**
      * 
      */
+    @Serial
     private static final long serialVersionUID = 1L;
 
     /**

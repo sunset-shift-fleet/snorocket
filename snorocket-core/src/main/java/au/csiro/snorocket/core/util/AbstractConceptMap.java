@@ -21,11 +21,14 @@
 
 package au.csiro.snorocket.core.util;
 
+import java.io.Serial;
+
 public abstract class AbstractConceptMap<T> implements IConceptMap<T> {
 
     /**
      * Serialisation version.
      */
+    @Serial
     private static final long serialVersionUID = 1L;
 
 }

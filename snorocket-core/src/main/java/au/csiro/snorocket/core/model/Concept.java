@@ -21,6 +21,8 @@
 
 package au.csiro.snorocket.core.model;
 
+import java.io.Serial;
+
 /**
  * Represents a simple concept.
  * 
@@ -32,6 +34,7 @@ final public class Concept extends AbstractConcept {
     /**
      * Serialisation version.
      */
+    @Serial
     private static final long serialVersionUID = 1L;
     
     final private int _hashcode;
@@ -53,7 +56,7 @@ final public class Concept extends AbstractConcept {
     @Override
     public boolean equals(Object obj) {
         return this == obj
-                || (obj instanceof Concept && _hashcode == ((Concept) obj)._hashcode);
+                || (obj instanceof Concept c && _hashcode == c._hashcode);
     }
 
     @Override

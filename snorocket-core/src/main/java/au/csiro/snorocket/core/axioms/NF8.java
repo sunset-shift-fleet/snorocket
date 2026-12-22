@@ -4,6 +4,8 @@
  */
 package au.csiro.snorocket.core.axioms;
 
+import java.io.Serial;
+
 import au.csiro.snorocket.core.model.Datatype;
 
 /**
@@ -17,6 +19,7 @@ public final class NF8 extends NormalFormGCI {
     /**
      * Serialisation version.
      */
+    @Serial
     private static final long serialVersionUID = 1L;
     
     final public Datatype lhsD;

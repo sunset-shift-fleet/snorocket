@@ -21,6 +21,7 @@
 
 package au.csiro.snorocket.core;
 
+import java.io.Serial;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -33,10 +34,11 @@ import au.csiro.snorocket.core.util.RoleSet;
 import au.csiro.snorocket.core.util.SparseConceptSet;
 
 final public class CoreFactory implements IFactory {
-    
+
     /**
      * Serialisation version.
      */
+    @Serial
     private static final long serialVersionUID = 1L;
 
     /**

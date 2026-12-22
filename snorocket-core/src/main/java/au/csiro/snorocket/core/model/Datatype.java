@@ -4,6 +4,8 @@
  */
 package au.csiro.snorocket.core.model;
 
+import java.io.Serial;
+
 import au.csiro.ontology.model.Operator;
 
 
@@ -15,10 +17,11 @@ import au.csiro.ontology.model.Operator;
  * 
  */
 public class Datatype extends AbstractConcept {
-    
+
     /**
      * Serialisation version.
      */
+    @Serial
     private static final long serialVersionUID = 1L;
     
     private int feature;

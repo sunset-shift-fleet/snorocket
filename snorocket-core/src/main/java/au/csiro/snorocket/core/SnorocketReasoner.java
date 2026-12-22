@@ -25,6 +25,7 @@ import java.io.InputStream;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.io.OutputStream;
+import java.io.Serial;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -80,6 +81,7 @@ final public class SnorocketReasoner implements IReasoner, Serializable {
     /**
      * Serialisation version.
      */
+    @Serial
     private static final long serialVersionUID = 1L;
 
     private final static Logger log = LoggerFactory.getLogger(SnorocketReasoner.class);
@@ -176,35 +178,31 @@ final public class SnorocketReasoner implements IReasoner, Serializable {
      * @return
      */
     protected Concept transformToModel(Object obj) {
-        if(obj instanceof NamedConcept) {
-            return (NamedConcept) obj;
-        } else if(obj instanceof String) {
-            return new NamedConcept((String) obj);
-        } else if(obj instanceof au.csiro.snorocket.core.model.Conjunction) {
-            au.csiro.snorocket.core.model.Conjunction conj = (au.csiro.snorocket.core.model.Conjunction) obj;
+        if(obj instanceof NamedConcept concept1) {
+            return concept1;
+        } else if(obj instanceof String string1) {
+            return new NamedConcept(string1);
+        } else if(obj instanceof au.csiro.snorocket.core.model.Conjunction conj) {
             List<Concept> conjs = new ArrayList<>();
             for(AbstractConcept ac : conj.getConcepts()) {
                 conjs.add(transformToModel(ac));
             }
             return new Conjunction(conjs.toArray(new Concept[conjs.size()]));
-        } else if(obj instanceof au.csiro.snorocket.core.model.Existential) {
-            au.csiro.snorocket.core.model.Existential ex = (au.csiro.snorocket.core.model.Existential) obj;
+        } else if(obj instanceof au.csiro.snorocket.core.model.Existential ex) {
             String roleId = (String) factory.lookupRoleId(ex.getRole());
             Concept con = transformToModel(ex.getConcept());
             return new Existential(new NamedRole(roleId), con);
-        } else if(obj instanceof au.csiro.snorocket.core.model.Datatype) {
-            au.csiro.snorocket.core.model.Datatype dt = (au.csiro.snorocket.core.model.Datatype) obj;
+        } else if(obj instanceof au.csiro.snorocket.core.model.Datatype dt) {
             String featureId = factory.lookupFeatureId(dt.getFeature());
             Literal l = transformLiteralToModel(dt.getLiteral());
             return new Datatype(new NamedFeature(featureId), dt.getOperator(), l);
-        } else if(obj instanceof au.csiro.snorocket.core.model.Concept) {
-            au.csiro.snorocket.core.model.Concept c = (au.csiro.snorocket.core.model.Concept) obj;
+        } else if(obj instanceof au.csiro.snorocket.core.model.Concept c) {
             Object id = factory.lookupConceptId(c.hashCode());
-            if(id instanceof String) {
-                return new NamedConcept((String) id);
-            } else if(id instanceof NamedConcept) {
+            if(id instanceof String string) {
+                return new NamedConcept(string);
+            } else if(id instanceof NamedConcept concept) {
                 // If TOP or BOTTOM
-                return (NamedConcept) id;
+                return concept;
             } else {
                 return transformToModel(id);
             }
@@ -254,18 +252,18 @@ final public class SnorocketReasoner implements IReasoner, Serializable {
      * @return
      */
     protected Literal transformLiteralToModel(AbstractLiteral al) {
-        if(al instanceof BigIntegerLiteral) {
-            return new au.csiro.ontology.model.BigIntegerLiteral(((BigIntegerLiteral) al).getValue());
-        } else if(al instanceof DateLiteral) {
-            return new au.csiro.ontology.model.DateLiteral(((DateLiteral) al).getValue());
-        } else if(al instanceof DecimalLiteral) {
-            return new au.csiro.ontology.model.DecimalLiteral(((DecimalLiteral) al).getValue());
-        } else if(al instanceof FloatLiteral) {
-            return new au.csiro.ontology.model.FloatLiteral(((FloatLiteral) al).getValue());
-        } else if(al instanceof IntegerLiteral) {
-            return new au.csiro.ontology.model.IntegerLiteral(((IntegerLiteral) al).getValue());
-        } else if(al instanceof StringLiteral) {
-            return new au.csiro.ontology.model.StringLiteral(((StringLiteral) al).getValue());
+        if(al instanceof BigIntegerLiteral literal5) {
+            return new au.csiro.ontology.model.BigIntegerLiteral(literal5.getValue());
+        } else if(al instanceof DateLiteral literal4) {
+            return new au.csiro.ontology.model.DateLiteral(literal4.getValue());
+        } else if(al instanceof DecimalLiteral literal3) {
+            return new au.csiro.ontology.model.DecimalLiteral(literal3.getValue());
+        } else if(al instanceof FloatLiteral literal2) {
+            return new au.csiro.ontology.model.FloatLiteral(literal2.getValue());
+        } else if(al instanceof IntegerLiteral literal1) {
+            return new au.csiro.ontology.model.IntegerLiteral(literal1.getValue());
+        } else if(al instanceof StringLiteral literal) {
+            return new au.csiro.ontology.model.StringLiteral(literal.getValue());
         } else {
             throw new RuntimeException("Unexpected abstract literal "+al);
         }
@@ -336,20 +334,20 @@ final public class SnorocketReasoner implements IReasoner, Serializable {
                 int anc = ancestorItr.next();
                 if (factory.isVirtualConcept(anc)) {
                     Object c = factory.lookupConceptId(anc);
-                    if (c instanceof au.csiro.snorocket.core.model.Datatype) {
-                        addDatatype(result, (au.csiro.snorocket.core.model.Datatype) c);
+                    if (c instanceof au.csiro.snorocket.core.model.Datatype datatype) {
+                        addDatatype(result, datatype);
                     }
                 }
             }
-        } else if (id instanceof au.csiro.snorocket.core.model.Conjunction) {
+        } else if (id instanceof au.csiro.snorocket.core.model.Conjunction conjunction) {
             // In this case, we have a result of normalisation so we reach inside and grab out the parents
-            for (AbstractConcept conjunct: ((au.csiro.snorocket.core.model.Conjunction) id).getConcepts()) {
-                if (conjunct instanceof au.csiro.snorocket.core.model.Concept) {
-                    final int conjunctInt = ((au.csiro.snorocket.core.model.Concept) conjunct).hashCode();
+            for (AbstractConcept conjunct: conjunction.getConcepts()) {
+                if (conjunct instanceof au.csiro.snorocket.core.model.Concept concept) {
+                    final int conjunctInt = concept.hashCode();
                     final String conjunctId = factory.lookupConceptId(conjunctInt).toString();
                     result.add(new NamedConcept(conjunctId));
-                } else if (conjunct instanceof au.csiro.snorocket.core.model.Datatype) {
-                    addDatatype(result, (au.csiro.snorocket.core.model.Datatype) conjunct);
+                } else if (conjunct instanceof au.csiro.snorocket.core.model.Datatype datatype1) {
+                    addDatatype(result, datatype1);
                 }
             }
         } else {
@@ -469,8 +467,8 @@ final public class SnorocketReasoner implements IReasoner, Serializable {
     protected String printConcept(int id) {
         Object oid = factory.lookupConceptId(id);
         if(factory.isVirtualConcept(id)) {
-            if(oid instanceof AbstractConcept) {
-                return printAbstractConcept((AbstractConcept) oid);
+            if(oid instanceof AbstractConcept concept) {
+                return printAbstractConcept(concept);
             } else {
                 return oid.toString();
             }
@@ -486,16 +484,14 @@ final public class SnorocketReasoner implements IReasoner, Serializable {
      * @return
      */
     private String printAbstractConcept(AbstractConcept ac) {
-        if(ac instanceof au.csiro.snorocket.core.model.Concept) {
-            au.csiro.snorocket.core.model.Concept c = (au.csiro.snorocket.core.model.Concept) ac;
+        if(ac instanceof au.csiro.snorocket.core.model.Concept c) {
             Object o = factory.lookupConceptId(c.hashCode());
-            if(o instanceof String) {
-                return (String) o;
+            if(o instanceof String string) {
+                return string;
             } else {
                 return printAbstractConcept((AbstractConcept) o);
             }
-        } else if(ac instanceof au.csiro.snorocket.core.model.Conjunction) {
-            au.csiro.snorocket.core.model.Conjunction c = (au.csiro.snorocket.core.model.Conjunction) ac;
+        } else if(ac instanceof au.csiro.snorocket.core.model.Conjunction c) {
             AbstractConcept[] acs = c.getConcepts();
             StringBuilder sb = new StringBuilder();
             if(acs != null && acs.length > 0) {
@@ -506,11 +502,9 @@ final public class SnorocketReasoner implements IReasoner, Serializable {
                 }
             }
             return sb.toString();
-        } else if(ac instanceof au.csiro.snorocket.core.model.Existential) {
-            au.csiro.snorocket.core.model.Existential e = (au.csiro.snorocket.core.model.Existential) ac;
+        } else if(ac instanceof au.csiro.snorocket.core.model.Existential e) {
             return "E"+factory.lookupRoleId(e.getRole()).toString()+"."+printAbstractConcept(e.getConcept());
-        } else if(ac instanceof au.csiro.snorocket.core.model.Datatype) {
-            au.csiro.snorocket.core.model.Datatype d = (au.csiro.snorocket.core.model.Datatype) ac;
+        } else if(ac instanceof au.csiro.snorocket.core.model.Datatype d) {
             return "F"+factory.lookupFeatureId(d.getFeature())+".("+d.getOperator()+", "+d.getLiteral()+")";
         } else {
             throw new RuntimeException("Unexpected concept: " + ac);
@@ -539,8 +533,7 @@ final public class SnorocketReasoner implements IReasoner, Serializable {
             final Builder b = new Builder(no);
 
             for (final Concept member: concepts) {
-                if (member instanceof Existential) {
-                    final Existential existential = (Existential) member;
+                if (member instanceof Existential existential) {
 
                     b.build((NamedRole) existential.getRole(), build(no, existential.getConcept()));
                 } else {
@@ -558,12 +551,11 @@ final public class SnorocketReasoner implements IReasoner, Serializable {
         }
 
         private static Concept buildOne(NormalisedOntology no, Concept concept) {
-            if (concept instanceof Existential) {
-                final Existential existential = (Existential) concept;
+            if (concept instanceof Existential existential) {
 
                 return new Existential(existential.getRole(), buildOne(no, existential.getConcept()));
-            } else if (concept instanceof Conjunction) {
-                return build(no, ((Conjunction) concept).getConcepts());
+            } else if (concept instanceof Conjunction conjunction) {
+                return build(no, conjunction.getConcepts());
             } else if (concept instanceof NamedConcept) {
                 return concept;
             } else if (concept instanceof Datatype) {
@@ -584,22 +576,22 @@ final public class SnorocketReasoner implements IReasoner, Serializable {
         boolean subsumesOrEqual(Concept a, Concept b) {
             if (a.equals(b)) {  // This handles the (limited) Datatype case
                 return true;
-            } else if (a instanceof NamedConcept && b instanceof NamedConcept) {
-                final int aId = factory.getConcept(((NamedConcept) a).getId());
-                final int bId = factory.getConcept(((NamedConcept) b).getId());
+            } else if (a instanceof NamedConcept concept && b instanceof NamedConcept concept1) {
+                final int aId = factory.getConcept(concept.getId());
+                final int bId = factory.getConcept(concept1.getId());
 
                 return getAncestors(no, bId).contains(aId);
-            } else if (a instanceof Existential && b instanceof Existential) {
-                final int arId = factory.getRole(((NamedRole) ((Existential) a).getRole()).getId());
-                final int brId = factory.getRole(((NamedRole) ((Existential) b).getRole()).getId());
+            } else if (a instanceof Existential existential && b instanceof Existential existential1) {
+                final int arId = factory.getRole(((NamedRole) existential.getRole()).getId());
+                final int brId = factory.getRole(((NamedRole) existential1.getRole()).getId());
 
                 if (rc.get(brId).contains(arId)) {
-                    return subsumesOrEqual(((Existential) a).getConcept(), ((Existential) b).getConcept());
+                    return subsumesOrEqual(existential.getConcept(), existential1.getConcept());
                 }
-            } else if (a instanceof Conjunction && b instanceof Conjunction) {
-                for (Concept ac: ((Conjunction) a).getConcepts()) {
+            } else if (a instanceof Conjunction conjunction && b instanceof Conjunction conjunction1) {
+                for (Concept ac: conjunction.getConcepts()) {
                     boolean subsumes = false;
-                    for (Concept bc: ((Conjunction) b).getConcepts()) {
+                    for (Concept bc: conjunction1.getConcepts()) {
                         subsumes |= subsumesOrEqual(ac, bc);
                         if (subsumes) {
                             break;

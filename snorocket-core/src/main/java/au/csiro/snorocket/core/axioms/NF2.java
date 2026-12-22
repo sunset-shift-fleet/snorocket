@@ -21,6 +21,8 @@
 
 package au.csiro.snorocket.core.axioms;
 
+import java.io.Serial;
+
 /**
  * Normal form 2: A &#8849; &#8707;r.B <br>
  * A subsumes role r with value B
@@ -33,6 +35,7 @@ public final class NF2 extends NormalFormGCI implements IRoleQueueEntry {
     /**
      * Serialisation version.
      */
+    @Serial
     private static final long serialVersionUID = 1L;
     
     final public int lhsA;

@@ -21,6 +21,7 @@
 
 package au.csiro.snorocket.core.axioms;
 
+import java.io.Serial;
 import java.util.Arrays;
 
 import au.csiro.snorocket.core.IFactory;
@@ -39,6 +40,7 @@ public class RI extends Inclusion {
     /**
      * 
      */
+    @Serial
     private static final long serialVersionUID = 1L;
 
     private static final int PRIME = 31;

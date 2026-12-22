@@ -21,6 +21,7 @@
 
 package au.csiro.snorocket.core;
 
+import java.io.Serial;
 import java.io.Serializable;
 
 import au.csiro.snorocket.core.util.MonotonicCollection;
@@ -39,10 +40,11 @@ import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
  * @param <QueueEntry>
  */
 public final class QueueImpl<QueueEntry> implements IQueue<QueueEntry>, Serializable {
-    
+
     /**
      * Serialisation version.
      */
+    @Serial
     private static final long serialVersionUID = 1L;
     
     private static final int DEFAULT_ALLOC_SIZE = 4;

@@ -1,5 +1,6 @@
 package au.csiro.snorocket.core.concurrent;
 
+import java.io.Serial;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -50,6 +51,7 @@ public class Context implements Serializable {
     /**
      * Serialisation version.
      */
+    @Serial
     private static final long serialVersionUID = 1L;
 
     /**
@@ -372,7 +374,7 @@ public class Context implements Serializable {
             /**
              * Serialisation version.
              */
-            private static final long serialVersionUID = 1L;
+            @Serial private static final long serialVersionUID = 1L;
 
             @Override
             public int getR() {
@@ -456,7 +458,7 @@ public class Context implements Serializable {
                                 /**
                                  * Serialisation version.
                                  */
-                                private static final long serialVersionUID = 1L;
+                                @Serial private static final long serialVersionUID = 1L;
 
                                 @Override
                                 public int getBi() {
@@ -512,7 +514,7 @@ public class Context implements Serializable {
                             /**
                              * Serialisation version.
                              */
-                            private static final long serialVersionUID = 1L;
+                            @Serial private static final long serialVersionUID = 1L;
 
                             @Override
                             public int getBi() {
@@ -939,7 +941,7 @@ public class Context implements Serializable {
                                 /**
                                  * Serialisation version.
                                  */
-                                private static final long serialVersionUID = 1L;
+                                @Serial private static final long serialVersionUID = 1L;
 
                                 @Override
                                 public int getBi() {

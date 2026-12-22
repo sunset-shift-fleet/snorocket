@@ -21,6 +21,7 @@
 
 package au.csiro.snorocket.core;
 
+import java.io.Serial;
 import java.io.Serializable;
 import java.math.BigDecimal;
 import java.util.ArrayList;
@@ -113,6 +114,7 @@ public class NormalisedOntology implements Serializable {
     /**
      * Serialisation version.
      */
+    @Serial
     private static final long serialVersionUID = 1L;
 
     /**
@@ -228,6 +230,7 @@ public class NormalisedOntology implements Serializable {
         /**
          * Serialisation version.
          */
+        @Serial
         private static final long serialVersionUID = 1L;
 
         public int compare(Context o1, Context o2) {
@@ -502,8 +505,8 @@ public class NormalisedOntology implements Serializable {
             MonotonicCollection<IConjunctionQueueEntry> mc = ontologyNF1.get(a);
             for(Iterator<IConjunctionQueueEntry> it2 = mc.iterator(); it2.hasNext(); ) {
                 IConjunctionQueueEntry entry = it2.next();
-                if(entry instanceof NF1b) {
-                    res.add((NF1b) entry);
+                if(entry instanceof NF1b f1b) {
+                    res.add(f1b);
                 }
             }
         }
@@ -544,13 +547,11 @@ public class NormalisedOntology implements Serializable {
         Set<Inclusion> res = new HashSet<Inclusion>();
         
         for(Axiom aa : axioms) {
-            if(aa instanceof ConceptInclusion) {
-                ConceptInclusion ci = (ConceptInclusion)aa;
+            if(aa instanceof ConceptInclusion ci) {
                 Concept lhs = ci.getLhs();
                 Concept rhs = ci.getRhs();
                 res.add(new GCI(transformConcept(lhs), transformConcept(rhs)));
-            } else if(aa instanceof RoleInclusion) {
-                RoleInclusion ri = (RoleInclusion)aa;
+            } else if(aa instanceof RoleInclusion ri) {
                 Role[] lh = ri.getLhs();
                 NamedRole[] lhs = new NamedRole[lh.length];
                 for(int i = 0; i < lh.length; i++) {
@@ -562,8 +563,7 @@ public class NormalisedOntology implements Serializable {
                     lhsInt[i] = factory.getRole(lhs[i].getId());
                 }
                 res.add(new RI(lhsInt, factory.getRole(rhs.getId())));
-            } else if (aa instanceof FunctionalFeature) {
-            	FunctionalFeature ff = (FunctionalFeature) aa;
+            } else if (aa instanceof FunctionalFeature ff) {
             	int featureInt = factory.getFeature(((NamedFeature) ff.getFeature()).getId());
             	functionalFeatures.add(featureInt);
             } else {
@@ -585,23 +585,21 @@ public class NormalisedOntology implements Serializable {
             return new au.csiro.snorocket.core.model.Concept(IFactory.TOP_CONCEPT);
         } else if(c.equals(au.csiro.ontology.model.NamedConcept.BOTTOM_CONCEPT)) {
             return new au.csiro.snorocket.core.model.Concept(IFactory.BOTTOM_CONCEPT);
-        } else if(c instanceof au.csiro.ontology.model.NamedConcept) {
+        } else if(c instanceof au.csiro.ontology.model.NamedConcept concept) {
             return new au.csiro.snorocket.core.model.Concept(
-                    factory.getConcept(((au.csiro.ontology.model.NamedConcept) c).getId()));
-        } else if(c instanceof au.csiro.ontology.model.Conjunction) {
-            Concept[] modelCons = ((au.csiro.ontology.model.Conjunction)c).getConcepts();
+                    factory.getConcept(concept.getId()));
+        } else if(c instanceof au.csiro.ontology.model.Conjunction conjunction) {
+            Concept[] modelCons = conjunction.getConcepts();
             au.csiro.snorocket.core.model.AbstractConcept[] cons = 
                     new au.csiro.snorocket.core.model.AbstractConcept[modelCons.length];
             for(int i = 0; i < modelCons.length; i++) {
                 cons[i] = transformConcept(modelCons[i]);
             }
             return new Conjunction(cons);
-        } else if(c instanceof au.csiro.ontology.model.Datatype) {
-            au.csiro.ontology.model.Datatype dt = (au.csiro.ontology.model.Datatype) c;
+        } else if(c instanceof au.csiro.ontology.model.Datatype dt) {
             return new Datatype(factory.getFeature(((NamedFeature) dt.getFeature()).getId()), dt.getOperator(),
                     transformLiteral(dt.getLiteral()));
-        } else if(c instanceof au.csiro.ontology.model.Existential) {
-            au.csiro.ontology.model.Existential e = (au.csiro.ontology.model.Existential) c;
+        } else if(c instanceof au.csiro.ontology.model.Existential e) {
             return new Existential(factory.getRole(((NamedRole) e.getRole()).getId()), 
                     transformConcept(e.getConcept())); 
         } else {
@@ -616,16 +614,16 @@ public class NormalisedOntology implements Serializable {
      * @return The literal in the internal model format.
      */
     private au.csiro.snorocket.core.model.AbstractLiteral transformLiteral(Literal l) {
-        if(l instanceof au.csiro.ontology.model.DateLiteral) {
-            return new DateLiteral(((au.csiro.ontology.model.DateLiteral) l).getValue());
-        } else if(l instanceof au.csiro.ontology.model.DecimalLiteral) {
-            return new DecimalLiteral(((au.csiro.ontology.model.DecimalLiteral) l).getValue());
-        } else if(l instanceof au.csiro.ontology.model.IntegerLiteral) {
-            return new IntegerLiteral(((au.csiro.ontology.model.IntegerLiteral) l).getValue());
-        } else if(l instanceof au.csiro.ontology.model.StringLiteral) {
-            return new StringLiteral(((au.csiro.ontology.model.StringLiteral) l).getValue());
-        } else if(l instanceof au.csiro.ontology.model.FloatLiteral) {
-            return new DecimalLiteral(new BigDecimal(((au.csiro.ontology.model.FloatLiteral) l).getValue()));
+        if(l instanceof au.csiro.ontology.model.DateLiteral literal4) {
+            return new DateLiteral(literal4.getValue());
+        } else if(l instanceof au.csiro.ontology.model.DecimalLiteral literal3) {
+            return new DecimalLiteral(literal3.getValue());
+        } else if(l instanceof au.csiro.ontology.model.IntegerLiteral literal2) {
+            return new IntegerLiteral(literal2.getValue());
+        } else if(l instanceof au.csiro.ontology.model.StringLiteral literal1) {
+            return new StringLiteral(literal1.getValue());
+        } else if(l instanceof au.csiro.ontology.model.FloatLiteral literal) {
+            return new DecimalLiteral(new BigDecimal(literal.getValue()));
         } else {
             throw new RuntimeException("Unexpected AbstractLiteral "+l.getClass().getName());
         }
@@ -689,13 +687,11 @@ public class NormalisedOntology implements Serializable {
             log.trace("Normalised axioms:");
             for(Inclusion inc : done) {
                 StringBuilder sb = new StringBuilder();
-                if(inc instanceof GCI) {
-                    GCI gci = (GCI)inc;
+                if(inc instanceof GCI gci) {
                     sb.append(printInternalObject(gci.lhs()));
                     sb.append(" [ ");
                     sb.append(printInternalObject(gci.rhs()));
-                } else if(inc instanceof RI) {
-                    RI ri = (RI)inc;
+                } else if(inc instanceof RI ri) {
                     int[] lhs = ri.getLhs();
                     sb.append(factory.lookupRoleId(lhs[0]));
                     for(int i = 1; i < lhs.length; i++) {
@@ -720,8 +716,7 @@ public class NormalisedOntology implements Serializable {
      * @return
      */
     private String printInternalObject(Object o) {
-        if(o instanceof Conjunction) {
-            Conjunction con = (Conjunction)o;
+        if(o instanceof Conjunction con) {
             StringBuilder sb = new StringBuilder();
             AbstractConcept[] cons = con.getConcepts();
             if(cons != null && cons.length > 0) {
@@ -732,14 +727,12 @@ public class NormalisedOntology implements Serializable {
                 }
             }
             return sb.toString();
-        } else if(o instanceof Existential) {
-            Existential e = (Existential)o;
+        } else if(o instanceof Existential e) {
             AbstractConcept c = e.getConcept();
             int role = e.getRole();
             return factory.lookupRoleId(role)+"."+printInternalObject(c);
-        } else if(o instanceof Datatype) {
+        } else if(o instanceof Datatype d) {
             StringBuilder sb = new StringBuilder();
-            Datatype d = (Datatype)o;
             String feature = factory.lookupFeatureId(d.getFeature());
             sb.append(feature.toString());
             sb.append(".(");
@@ -747,8 +740,8 @@ public class NormalisedOntology implements Serializable {
             sb.append(literal);
             sb.append(")");
             return sb.toString();
-        } else if(o instanceof Concept) {
-            Object obj = factory.lookupConceptId(((Concept)o).hashCode());
+        } else if(o instanceof Concept concept) {
+            Object obj = factory.lookupConceptId(concept.hashCode());
             if(au.csiro.ontology.model.NamedConcept.TOP.equals(obj)) {
                 return "TOP";
             } else if(au.csiro.ontology.model.NamedConcept.BOTTOM.equals(obj)) {
@@ -773,33 +766,27 @@ public class NormalisedOntology implements Serializable {
      *            The normalised term.
      */
     protected void addTerm(NormalFormGCI term) {
-        if (term instanceof NF1a) {
-            final NF1a nf1 = (NF1a) term;
+        if (term instanceof NF1a nf1) {
             final int a = nf1.lhsA();
             addTerms(ontologyNF1, a, nf1.getQueueEntry());
-        } else if (term instanceof NF1b) {
-            final NF1b nf1 = (NF1b) term;
+        } else if (term instanceof NF1b nf1) {
             final int a1 = nf1.lhsA1();
             final int a2 = nf1.lhsA2();
             addTerms(ontologyNF1, a1, nf1.getQueueEntry1());
             addTerms(ontologyNF1, a2, nf1.getQueueEntry2());
-        } else if (term instanceof NF2) {
-            final NF2 nf2 = (NF2) term;
+        } else if (term instanceof NF2 nf2) {
             addTerms(ontologyNF2, nf2);
-        } else if (term instanceof NF3) {
-            final NF3 nf3 = (NF3) term;
+        } else if (term instanceof NF3 nf3) {
             addTerms(ontologyNF3, nf3);
-        } else if (term instanceof NF4) {
-            ontologyNF4.add((NF4) term);
-        } else if (term instanceof NF5) {
-            ontologyNF5.add((NF5) term);
-        } else if (term instanceof NF6) {
-            reflexiveRoles.add(((NF6) term).getR());
-        } else if (term instanceof NF7) {
-            final NF7 nf7 = (NF7) term;
+        } else if (term instanceof NF4 f4) {
+            ontologyNF4.add(f4);
+        } else if (term instanceof NF5 f5) {
+            ontologyNF5.add(f5);
+        } else if (term instanceof NF6 f6) {
+            reflexiveRoles.add(f6.getR());
+        } else if (term instanceof NF7 nf7) {
             addTerms(ontologyNF7, nf7);
-        } else if (term instanceof NF8) {
-            final NF8 nf8 = (NF8) term;
+        } else if (term instanceof NF8 nf8) {
             addTerms(ontologyNF8, nf8);
         } else {
             throw new IllegalArgumentException("Type of " + term
@@ -1216,7 +1203,7 @@ public class NormalisedOntology implements Serializable {
                         /**
                          * Serialisation version.
                          */
-                        private static final long serialVersionUID = 1L;
+                        @Serial private static final long serialVersionUID = 1L;
 
                         public int getR() {
                             return nf4.getS();
@@ -1272,7 +1259,7 @@ public class NormalisedOntology implements Serializable {
                                 /**
                                  * Serialisation version.
                                  */
-                                private static final long serialVersionUID = 1L;
+                                @Serial private static final long serialVersionUID = 1L;
 
                                 public int getR() {
                                     return t;
@@ -1738,46 +1725,43 @@ public class NormalisedOntology implements Serializable {
      * @return
      */
     public Concept transform(Object o) {
-        if(o instanceof Conjunction) {
-            Conjunction con = (Conjunction)o;
+        if(o instanceof Conjunction con) {
             List<Concept> concepts = new ArrayList<Concept>();
             for(AbstractConcept ac : con.getConcepts()) {
                 concepts.add(transform(ac));
             }
             return new au.csiro.ontology.model.Conjunction(concepts);
-        } else if(o instanceof Existential) {
-            Existential e = (Existential)o;
+        } else if(o instanceof Existential e) {
             AbstractConcept c = e.getConcept();
             Concept iconcept = transform(c);
             int role = e.getRole();
             NamedRole irole = new NamedRole(factory.lookupRoleId(role).toString());
             return new au.csiro.ontology.model.Existential(irole, iconcept);
-        } else if(o instanceof Datatype) {
-            Datatype d = (Datatype) o;
+        } else if(o instanceof Datatype d) {
             String feature = factory.lookupFeatureId(d.getFeature());
             AbstractLiteral literal = d.getLiteral();
             
-            if(literal instanceof DateLiteral) {
+            if(literal instanceof DateLiteral dateLiteral) {
                 return new au.csiro.ontology.model.Datatype(new NamedFeature(feature), d.getOperator(), 
-                        new au.csiro.ontology.model.DateLiteral(((DateLiteral) literal).getValue()));
-            } else if(literal instanceof DecimalLiteral) {
+                        new au.csiro.ontology.model.DateLiteral(dateLiteral.getValue()));
+            } else if(literal instanceof DecimalLiteral decimalLiteral) {
                 return new au.csiro.ontology.model.Datatype(new NamedFeature(feature), d.getOperator(), 
-                        new au.csiro.ontology.model.DecimalLiteral(((DecimalLiteral) literal).getValue()));
-            } else if(literal instanceof IntegerLiteral) {
+                        new au.csiro.ontology.model.DecimalLiteral(decimalLiteral.getValue()));
+            } else if(literal instanceof IntegerLiteral integerLiteral) {
                 return new au.csiro.ontology.model.Datatype(new NamedFeature(feature), d.getOperator(), 
-                        new au.csiro.ontology.model.IntegerLiteral(((IntegerLiteral) literal).getValue()));
-            } else if(literal instanceof StringLiteral) {
+                        new au.csiro.ontology.model.IntegerLiteral(integerLiteral.getValue()));
+            } else if(literal instanceof StringLiteral stringLiteral) {
                 return new au.csiro.ontology.model.Datatype(new NamedFeature(feature), d.getOperator(), 
-                        new au.csiro.ontology.model.StringLiteral(((StringLiteral) literal).getValue()));
+                        new au.csiro.ontology.model.StringLiteral(stringLiteral.getValue()));
             } else {
                 throw new RuntimeException("Unexpected literal " + literal.getClass().getName());
             }
             
-        } else if(o instanceof Concept) {
-            Object obj = factory.lookupConceptId(((Concept)o).hashCode());
+        } else if(o instanceof Concept concept) {
+            Object obj = factory.lookupConceptId(concept.hashCode());
             return transform(obj);
-        } else if(o instanceof String) {
-            return new au.csiro.ontology.model.NamedConcept((String) o);
+        } else if(o instanceof String string) {
+            return new au.csiro.ontology.model.NamedConcept(string);
         } else {
             throw new RuntimeException("Unexpected object with class "+o.getClass().getName());
         }
@@ -2489,11 +2473,11 @@ public class NormalisedOntology implements Serializable {
                 IConjunctionQueueEntry entry = it2.next();
                 
                 Object a = factory.lookupConceptId(key);
-                String as = (a instanceof String) ? (String) a : "[" + a.toString() + "]";
+                String as = (a instanceof String s) ? s : "[" + a.toString() + "]";
                 Object bi = factory.lookupConceptId(entry.getBi());
-                String bis = (bi instanceof String) ? (String) bi :  "[" + bi.toString() + "]";
+                String bis = (bi instanceof String s) ? s :  "[" + bi.toString() + "]";
                 Object b = factory.lookupConceptId(entry.getB());
-                String bs = (b instanceof String) ? (String) b :  "[" + b.toString() + "]";
+                String bs = (b instanceof String s) ? s :  "[" + b.toString() + "]";
                 System.out.println("NF1: " + as + " + " + bis + " [ " + bs);
             }
         }
@@ -2508,11 +2492,11 @@ public class NormalisedOntology implements Serializable {
                 // These terms are of the form A [ r.B and are indexed by A.
                 
                 Object a = factory.lookupConceptId(entry.lhsA);
-                String as = (a instanceof String) ? (String) a : "[" + a.toString() + "]";
+                String as = (a instanceof String s) ? s : "[" + a.toString() + "]";
                 Object r = factory.lookupRoleId(entry.rhsR);
-                String rs = (r instanceof String) ? (String) r :  "[" + r.toString() + "]";
+                String rs = (r instanceof String s) ? s :  "[" + r.toString() + "]";
                 Object b = factory.lookupConceptId(entry.rhsB);
-                String bs = (b instanceof String) ? (String) b :  "[" + b.toString() + "]";
+                String bs = (b instanceof String s) ? s :  "[" + b.toString() + "]";
                 System.out.println("NF2: " + as + " [ " + rs + "." + bs);
             }
         }
@@ -2528,11 +2512,11 @@ public class NormalisedOntology implements Serializable {
                 for(IConjunctionQueueEntry entry : entrySet.getValue()) {
                     int bId = entry.getB();
                     Object r = factory.lookupRoleId(rId.intValue());
-                    String rs = (r instanceof String) ? (String) r :  "[" + r.toString() + "]";
+                    String rs = (r instanceof String s) ? s :  "[" + r.toString() + "]";
                     Object a = factory.lookupConceptId(aId);
-                    String as = (a instanceof String) ? (String) a : "[" + a.toString() + "]";
+                    String as = (a instanceof String s) ? s : "[" + a.toString() + "]";
                     Object b = factory.lookupConceptId(bId);
-                    String bs = (b instanceof String) ? (String) b :  "[" + b.toString() + "]";
+                    String bs = (b instanceof String s) ? s :  "[" + b.toString() + "]";
                     System.out.println("NF3: " + rs + "." + as + " [ " + bs);
                 }
             }
@@ -2542,9 +2526,9 @@ public class NormalisedOntology implements Serializable {
             NF4 nf4 = it.next();
             
             Object r = factory.lookupRoleId(nf4.getR());
-            String rs = (r instanceof String) ? (String) r :  "[" + r.toString() + "]";
+            String rs = (r instanceof String s) ? s :  "[" + r.toString() + "]";
             Object s = factory.lookupRoleId(nf4.getS());
-            String ss = (s instanceof String) ? (String) s :  "[" + s.toString() + "]";
+            String ss = (s instanceof String s1) ? s1 :  "[" + s.toString() + "]";
             System.out.println("NF4: " + rs + " [ " + ss);
         }
         
@@ -2552,11 +2536,11 @@ public class NormalisedOntology implements Serializable {
             NF5 nf5 = it.next();
             
             Object r = factory.lookupRoleId(nf5.getR());
-            String rs = (r instanceof String) ? (String) r :  "[" + r.toString() + "]";
+            String rs = (r instanceof String s) ? s :  "[" + r.toString() + "]";
             Object s = factory.lookupRoleId(nf5.getS());
-            String ss = (s instanceof String) ? (String) s :  "[" + s.toString() + "]";
+            String ss = (s instanceof String s1) ? s1 :  "[" + s.toString() + "]";
             Object t = factory.lookupRoleId(nf5.getT());
-            String ts = (t instanceof String) ? (String) t :  "[" + t.toString() + "]";
+            String ts = (t instanceof String s1) ? s1 :  "[" + t.toString() + "]";
             System.out.println("NF5: " + rs + " o " + ss + " [ " + ts);
         }
         
@@ -2571,7 +2555,7 @@ public class NormalisedOntology implements Serializable {
                 int fId = dt.getFeature();
                 
                 Object a = factory.lookupConceptId(aId);
-                String as = (a instanceof String) ? (String) a : "[" + a.toString() + "]";
+                String as = (a instanceof String s) ? s : "[" + a.toString() + "]";
                 String f = factory.lookupFeatureId(fId);
                 
                 System.out.println("NF7: " + as + " [ " + f + ".(" + dt.getLiteral() +")");
@@ -2588,7 +2572,7 @@ public class NormalisedOntology implements Serializable {
                 int fId = dt.getFeature();
                 
                 Object b = factory.lookupConceptId(bId);
-                String bs = (b instanceof String) ? (String) b : "[" + b.toString() + "]";
+                String bs = (b instanceof String s) ? s : "[" + b.toString() + "]";
                 String f = factory.lookupFeatureId(fId);
                 
                 System.out.println("NF8: " + f + ".(" + dt.getLiteral() +")" + " [ " + bs);

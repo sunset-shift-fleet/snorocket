@@ -21,6 +21,8 @@
 
 package au.csiro.snorocket.core.axioms;
 
+import java.io.Serial;
+
 /**
  * Normal form 1:
  * A<sub>1</sub>&nbsp;&#8851;&nbsp;A<sub>2</sub>&nbsp;&#8849;&nbsp;B <br>
@@ -34,6 +36,7 @@ public final class NF1b extends NormalFormGCI implements IConjunctionQueueEntry 
     /**
      * Serialisation version.
      */
+    @Serial
     private static final long serialVersionUID = 1L;
     
     final private int lhsA1;
@@ -52,7 +55,7 @@ public final class NF1b extends NormalFormGCI implements IConjunctionQueueEntry 
             /**
              * 
              */
-            private static final long serialVersionUID = 1L;
+            @Serial private static final long serialVersionUID = 1L;
 
             public int getB() {
                 return rhsB;

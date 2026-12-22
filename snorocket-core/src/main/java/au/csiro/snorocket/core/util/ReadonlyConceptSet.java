@@ -1,10 +1,13 @@
 package au.csiro.snorocket.core.util;
 
+import java.io.Serial;
+
 public final class ReadonlyConceptSet implements IConceptSet {
 
     /**
      * Serialisation version.
      */
+    @Serial
     private static final long serialVersionUID = 1L;
     
     private IConceptSet set;
