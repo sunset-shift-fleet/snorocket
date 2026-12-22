@@ -623,7 +623,7 @@ public class NormalisedOntology implements Serializable {
         } else if(l instanceof au.csiro.ontology.model.StringLiteral literal1) {
             return new StringLiteral(literal1.getValue());
         } else if(l instanceof au.csiro.ontology.model.FloatLiteral literal) {
-            return new DecimalLiteral(new BigDecimal(literal.getValue()));
+            return new DecimalLiteral(BigDecimal.valueOf(literal.getValue()));
         } else {
             throw new RuntimeException("Unexpected AbstractLiteral "+l.getClass().getName());
         }
